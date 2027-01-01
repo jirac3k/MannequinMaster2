@@ -1,0 +1,49 @@
+# MannequinMaster configuration
+limits:
+  max-bots: 0                      # per player, 0 = no limit
+bots:
+  show-army-names: true            # floating name tags on army members (real players always have one)
+  broadcast-deaths: true           # "X was slain by Y" in chat when a bot dies
+  drop-items: false                # bots drop nothing when killed
+  remove-on-owner-quit: true       # clean up a player's bots when they log out
+follow:
+  teleport-distance: 48            # army teleports to you if farther than this (blocks)
+  mimic-pose: true                 # army crouches/swims/glides with you
+  mimic-swing: true                # army swings arms when you do
+hunters:
+  silence-trim: true               # full netherite + silence trim
+  damage-multiplier: 1.0           # scale ALL bot damage up or down
+  fake-explosions: true            # cart/crystal blasts never break blocks (keep true)
+fx:
+  footsteps: true                  # footstep + landing sounds that match the block underfoot
+  sprint-particles: true           # block dust while running
+  knockback: true                  # bots get knocked back when you hit them
+army:
+  owner-can-hit: true              # you can punch your own soldiers
+  defend-itself: true              # soldiers near one that gets hit fight back (never against you)
+mobs:
+  attack-bots: true                # skeletons, zombies, spiders... go after your bots
+  creepers: false                  # creepers too (their explosions break blocks)
+voice:
+  enabled: true                    # needs the Simple Voice Chat plugin + a Vosk model
+  model-folder: voice-model        # plugins/MannequinMaster/voice-model
+  phrases:                         # what you say : what /mm does. Change freely (match your model's language).
+    "army follow me": "follow on"
+    "army stop": "stay"
+    "army hold position": "stay"
+    "army charge": "charge"
+    "army attack": "charge"
+    "army kill him": "charge"
+    "army stand down": "attack off"
+    "army look at me": "stare on"
+    "army spread out": "crowd on 10"
+    "army form a line": "form line"
+    "army form a square": "form grid"
+    "army form a wedge": "form wedge"
+    "army form a circle": "form ring"
+    "army form a column": "form column"
+    "army build a wall": "wall"
+    "army tear it down": "teardown"
+    "army kill who i hit": "hit on"
+    "army battle": "battle red blue"
+    "army retreat": "follow on"

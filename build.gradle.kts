@@ -1,0 +1,51 @@
+plugins {
+    java
+}
+
+group = "dev.mannequinmaster"
+version = "3.0.0"
+
+repositories {
+    mavenCentral()
+    maven("https://repo.papermc.io/repository/maven-public/") { name = "papermc" }
+    maven("https://maven.maxhenkel.de/repository/public") { name = "maxhenkel" }
+}
+
+dependencies {
+    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
+    compileOnly("de.maxhenkel.voicechat:voicechat-api:2.6.0")
+    compileOnly("com.alphacephei:vosk:0.3.45")
+}
+
+// FLAT LAYOUT: every file sits in the project root (no src/ folders), so it uploads to GitHub in one drag.
+sourceSets {
+    main {
+        java {
+            setSrcDirs(listOf("."))
+            include("*.java")
+        }
+        resources {
+            setSrcDirs(emptyList<String>())
+        }
+    }
+}
+
+tasks {
+    withType<JavaCompile>().configureEach {
+        options.release.set(25)
+        options.encoding = "UTF-8"
+    }
+    processResources {
+        filteringCharset = "UTF-8"
+        from(".") {
+            include("plugin.yml", "config.yml")
+        }
+        from(".") {
+            include("example-smp.txt", "hunter-ambush.txt")
+            into("scripts")
+        }
+        filesMatching("plugin.yml") {
+            expand("version" to project.version)
+        }
+    }
+}
